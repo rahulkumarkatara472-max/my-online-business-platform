@@ -1,1 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYORIX - Everything You Need</title>
 
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f5f9;
+    color: #172337;
+}
+
+header {
+    background: #101b35;
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #ffb000;
+}
+
+.search {
+    display: flex;
+    flex: 1;
+    max-width: 550px;
+}
+
+.search input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    outline: none;
+    border-radius: 5px 0 0 5px;
+}
+
+.search button {
+    background: #ffb000;
+    border: none;
+    padding: 12px 18px;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+}
+
+.header-btn {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+nav {
+    background: #ffffff;
+    padding: 15px 5%;
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    box-shadow: 0 2px 5px #ddd;
+}
+
+nav a {
+    text-decoration: none;
+    color: #172337;
+    font-size: 14px;
+    white-space: nowrap;
+    font-weight: bold;
+}
+
+.hero {
+    margin: 25px auto;
+    width: 90%;
+    background: linear-gradient(120deg, #101b35, #2456a6);
+    color: white;
+    padding: 55px 35px;
+    border-radius: 12px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero button {
+    padding: 13px 25px;
+    border: none;
+    background: #ffb000;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.section {
+    width: 90%;
+    margin: 35px auto;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+}
+
+.category {
+    background: white;
+    padding: 25px 10px;
+    text-align: center;
+    border-radius: 10px;
+    font-weight: bold;
+    box-shadow: 0 2px 8px #ddd;
+    cursor: pointer;
+}
+
+.category:hover {
+    transform: translateY(-4px);
+}
+
+.category div {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.product {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.product-image {
+    height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f2f7;
+    border-radius: 8px;
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.product h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #087b42;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.product button {
+    width: 100%;
+    background: #101b35;
+    color: white;
+    border: none;
+    padding: 11px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.seller {
+    background: #e5edff;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.seller h2 {
+    margin-bottom: 12px;
+}
+
+.seller button {
+    background: #101b35;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+footer {
+    background: #101b35;
+    color: white;
+    padding: 35px 5%;
+    margin-top: 40px;
+    text-align: center;
+}
+
+footer p {
+    margin: 10px 0;
+}
+
+.cart-box {
+    position: fixed;
+    right: 15px;
+    bottom: 15px;
+    background: #ffb000;
+    color: #101b35;
+    padding: 15px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 3px 10px #999;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+    }
+
+    .search {
+        min-width: 100%;
+    }
+
+    .hero {
+        padding: 35px 20px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VYO<span>RIX</span></div>
+
+    <div class="search">
+        <input type="text" id="searchInput" placeholder="Search products...">
+        <button onclick="searchProducts()">Search</button>
+    </div>
+
+    <a class="header-btn" href="#account">Login / Sign Up</a>
+    <a class="header-btn" href="#cart">🛒 Cart <span id="cartCount">0</span></a>
+</header>
+
+<nav>
+    <a href="#categories">All Categories</a>
+    <a href="#electronics">Electronics</a>
+    <a href="#fashion">Fashion</a>
+    <a href="#machinery">Machinery</a>
+    <a href="#home">Home Products</a>
+    <a href="#automobile">Automobile</a>
+    <a href="#beauty">Beauty</a>
+    <a href="#sports">Sports</a>
+</nav>
+
+<section class="hero">
+    <h1>Welcome to VYORIX</h1>
+    <p>Everything You Need, All in One Place.</p>
+    <button onclick="document.getElementById('categories').scrollIntoView()">Explore Products</button>
+</section>
+
+<section class="section" id="categories">
+    <h2>Shop By Categories</h2>
+
+    <div class="categories">
+        <div class="category"><div>📱</div>Electronics</div>
+        <div class="category"><div>👕</div>Fashion</div>
+        <div class="category"><div>⚙️</div>Machinery</div>
+        <div class="category"><div>🏠</div>Home Products</div>
+        <div class="category"><div>🚗</div>Automobile</div>
+        <div class="category"><div>💻</div>Computer</div>
+        <div class="category"><div>💄</div>Beauty</div>
+        <div class="category"><div>⚽</div>Sports</div>
+    </div>
+</section>
+
+<section class="section" id="electronics">
+    <h2>Popular Products</h2>
+
+    <div class="products" id="productList">
+
+        <div class="product">
+            <div class="product-image">📱</div>
+            <h3>Smartphone</h3>
+            <div class="price">₹12,999</div>
+            <button onclick="addToCart('Smartphone')">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <div class="product-image">💻</div>
+            <h3>Laptop</h3>
+            <div class="price">₹45,999</div>
+            <button onclick="addToCart('Laptop')">Add to Cart</button>
+        </div>
+
+        <div class="product" id="fashion">
+            <div class="product-image">👕</div>
+            <h3>Fashion T-Shirt</h3>
+            <div class="price">₹499</div>
+            <button onclick="addToCart('Fashion T-Shirt')">Add to Cart</button>
+        </div>
+
+        <div class="product" id="machinery">
+            <div class="product-image">⚙️</div>
+            <h3>Industrial Machinery</h3>
+            <div class="price">₹25,000</div>
+            <button onclick="addToCart('Industrial Machinery')">Add to Cart</button>
+        </div>
+
+        <div class="product" id="home">
+            <div class="product-image">🏠</div>
+            <h3>Home Product</h3>
+            <div class="price">₹1,499</div>
+            <button onclick="addToCart('Home Product')">Add to Cart</button>
+        </div>
+
+        <div class="product" id="automobile">
+            <div class="product-image">🚗</div>
+            <h3>Automobile Accessory</h3>
+            <div class="price">₹999</div>
+            <button onclick="addToCart('Automobile Accessory')">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="account">
+    <div class="seller">
+        <h2>Start Selling on VYORIX</h2>
+        <p>Register your business and reach customers across India.</p>
+        <p>VYORIX Marketplace Commission: 5% per completed order.</p>
+        <button onclick="alert('Seller registration will be available soon!')">
+            Become a Seller
+        </button>
+    </div>
+</section>
+
+<div class="cart-box" id="cart">
+    🛒 Cart: <span id="cartTotal">0</span> Items
+</div>
+
+<footer>
+    <h2>VYORIX</h2>
+    <p>Everything You Need, All in One Place.</p>
+    <p>Customer Support | Seller Support | About Us</p>
+    <p>© 2026 VYORIX. All Rights Reserved.</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(product) {
+    cart.push(product);
+    document.getElementById("cartCount").innerText = cart.length;
+    document.getElementById("cartTotal").innerText = cart.length;
+    alert(product + " added to cart!");
+}
+
+function searchProducts() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let products = document.querySelectorAll(".product");
+
+    products.forEach(function(product) {
+        let name = product.innerText.toLowerCase();
+
+        if(name.includes(input)) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
